@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Flowers | Toko Bunga Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Lavelle Florist</div>
+        <nav>
+            <a onclick="showSection('home')" style="cursor:pointer">Home</a>
+            <a onclick="showSection('products')" style="cursor:pointer ">Produk</a>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section id="home">
+    <div class="hero-new">
+        <div class="hero-container">
+            <div class="hero-content-left">
+                <span class="hero-tagline">— Lavelle Florist</span>
+                <h1 class="hero-title">
+                    Crafting happiness, <br>
+                    <span class="highlight">one bouquet at a time</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Temukan bucket untuk momen terbaikmu. <br>
+                    Dirangkai dengan cinta, dikirim dengan kasih sayang.
+                </p>
+            <div class="hero-promo-inline">
+                <h2 class="promo-title-main">7% OFF</h2>
+                <p class="promo-subtitle-white">everything</p>
+            </div>
+                <div class="hero-btn-group">
+                    <button class="btn-primary" onclick="scrollToBestSeller()">Checkout Now</button>
+                    <button class="btn-secondary" onclick="showSection('catalog')">Lihat Katalog</button>
+                </div>
+
+            <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <span><strong>Bunga Segar</strong></span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <span><strong>Pengiriman Cepat</strong></span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <span><strong>Custom Bucket</strong> 
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-content-right">
+                <div class="image-wrapper">
+                    <img src="foto hero.jpeg" alt="Flower Bouquet">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="best-seller-section" style="padding: 80px 8% 50px">
+        <h1 class="section-title title-home" style="text-align:center;margin-bottom:40px;font-family:'Playfair Display',serif;">Koleksi Bouquet</h1>
+        <div id="home-product-container"></div>
+    </div>
+</section>
+
+    <section id="catalog-section" style="padding: 50px 8%">
+    <h1 class="section-title title-catalog" style="text-align:center; margin-bottom:30px; font-family:'Playfair Display',serif;">Katalog Produk</h1>
+    
+    <div class="category-nav">
+        <button class="cat-btn active" onclick="filterCategory('Semua')">All Produk Katalog</button>
+        <button class="cat-btn" onclick="filterCategory('Bucket Bunga Mix')">Bouquet Bunga Mix</button>
+        <button class="cat-btn" onclick="filterCategory('Bucket Satin')">Bouquet Satin</button>
+        <button class="cat-btn" onclick="filterCategory('Bucket Uang')">Bouquet Uang</button>
+        <button class="cat-btn" onclick="filterCategory('Bucket Bunga Kawat Bulu')">Bouquet Chenille Stem</button>
+        <button class="cat-btn" onclick="filterCategory('Bucket Buah')">Bouquet Fruits</button>
+    </div>
+
+    <div id="catalog-grid" class="product-grid">
+        </div>
+</section>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Saya</h2>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+                <h3>Total: Rp <span id="total-price">0</span></h3>
+                <button class="btn-checkout" onclick="checkoutWhatsApp()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Lavelle Florist</h3>
+            <p>Membawa kesegaran bunga langsung ke depan pintu Anda.</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Lavelle Florist All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

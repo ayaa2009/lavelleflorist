@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Supaya saat scroll ke section produk, tidak tertutup oleh header yang melayang (sticky) */
+#products {
+    scroll-margin-top: 80px; 
+}
+
+body {
+    background-color: hsl(351, 31%, 87%);
+    color: hwb(69 1% 69%);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgb(235, 194, 194);
+    box-shadow: 0 2px 10px rgba(40, 19, 19, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'PlayfairDisplay', serif;
+    font-size: 24px;
+    color: #ea0bae;
+    font-weight: bold;
+}
+
+nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #0c120d;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover { color: #e3901b; }
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #fdfcfb;
+    color: rgb(219, 71, 71);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* Hero Section */
+.hero-new {
+    background-color: #fffaf7; /* Warna peach sangat muda */
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 40px;
+}
+
+.hero-content-left {
+    flex: 1;
+}
+
+.hero-tagline {
+    color: #d18d82;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    color: #291b1b;
+    line-height: 1.2;
+    margin: 0px;
+}
+
+.hero-title .highlight {
+    color: #e0a39a;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+/* Warna untuk judul "Koleksi Bucket di Toko Kami" */
+.title-home {
+    color: #145e28; /* Warna Peach/Coral yang senada dengan hero */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Warna untuk judul "Katalog Produk" */
+.title-catalog {
+    color: #f30967; /* Warna Plum/Pink Gelap agar lebih tegas */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Opsional: Tambahkan garis dekoratif di bawah judul agar lebih manis */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #259799;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* Buttons */
+.hero-btn-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.btn-primary {
+    background-color: #f49283;
+    color: rgb(248, 244, 244);
+    border: none;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #e0a39a;
+    border: 1px solid #e0a39a;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover { background-color: #d18d82; }
+
+/* Navigasi Katalog */
+.category-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.cat-btn {
+    padding: 10px 20px;
+    border: 2px solid #db2997;
+    background: transparent;
+    color: #c15c9b;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cat-btn.active, .cat-btn:hover {
+    background: #f2998b;
+    color: rgb(248, 247, 247);
+}
+
+/* Memastikan Grid tetap rapi */
+#catalog-grid {
+    min-height: 400px; /* Agar layout tidak melompat saat ganti kategori */
+}
+
+/* Features */
+.hero-features {
+    display: flex;
+    gap: 30px;
+}
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.feature i { color: #e0a39a; font-size: 18px; margin-top: 4px; }
+
+.feature span { font-size: 12px; color: #d49a9a; line-height: 1.4; }
+
+.feature strong { color: #e6aaaa; font-size: 13px; }
+
+/* Right Image - Arch Shape */
+.hero-content-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-wrapper img {
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 250px 250px 20px 20px; /* Membuat bentuk kubah/arch */
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 50px;
+    }
+    .hero-text-content { padding-right: 0; margin-bottom: 50px; }
+    .hero-buttons { justify-content: center; }
+    .hero-features { flex-direction: column; align-items: center; }
+    .hero-title { font-size: 40px; }
+}
+
+/* Products */
+#home, #catalog-section {
+    display: block;
+    width: 100%;
+}
+
+#catalog-section {
+    scroll-margin-top: 80%;
+    padding: 50px 8%;
+}
+
+#product-container div:first-child .category-title {
+    margin-top: 0px;
+}
+
+#products.active, #home.active { display: block; }
+
+.category-title {
+    display: block;
+    text-align: center;
+    margin: 50px auto 30px;
+    font-size: 28px;
+    font-family: 'PlayfairDisplay', serif;
+    border-bottom: 3px solid #948cc6;
+    width: fit-content;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: rgb(247, 245, 245);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(197, 103, 103, 0.05);
+    transition: 0.3s;
+}
+.product-card p {
+    color: #306847; /* Ganti dengan warna pilihanmu */
+    font-weight: 600; /* Agar teks harga lebih tebal dan menonjol */
+    font-size: 1.1rem; /* Ukuran sedikit lebih besar */
+    margin-top: 5px;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+
+.product-card img { width: 100%; border-radius: 10px; height: 200px; object-fit: cover; }
+
+.product-card h3 { font-size: 18px; margin: 10px 0; }
+
+.actions { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+
+.btn-cart, .btn-buy {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 24px; /* Ukuran ikon */
+    color: #114f1e;   /* GANTI WARNA IKON DI SINI (Contoh: Pink Tua) */
+    transition: 0.3s;
+}
+
+.btn-cart { background: #b84848; color: #cfd2d3; }
+.btn-buy { background: #d650ae; color: rgb(250, 253, 254); }
+
+/* Warna Teks Berdasarkan Kategori */
+.cat-BucketBungaMix { color: #d05c5c; }
+.cat-BucketSatin { color: #1477f1; } 
+.cat-BucketUang { color: #7209b7; } 
+.cat-BucketBungaKawatBulu { color: #8daa1b; }
+.cat-BucketBuah { color: #f3a618; } 
+
+/* Styling Keranjang */
+.modal-content h2 { 
+    color: #0e558e; 
+    margin-bottom: 20px; 
+}
+
+#total-price-container { 
+    color: #456b0c; 
+    font-weight: bold; 
+    font-size: 20px;
+}
+
+/* Tombol Checkout Tengah & Warna Baru */
+.cart-footer {
+    text-align: center; /* Menengahkan konten di footer keranjang */
+    margin-top: 20px;
+}
+
+.btn-checkout {
+    background: #25D366; /* Warna Hijau WhatsApp */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background: #128C7E;
+}
+
+/* Modal Keranjang */
+.modal {
+    display: none;
+    position: fixed;
+    right: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    width: 400px;
+    height: 100%;
+    float: right;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+
+/* Container Promo di dalam Hero */
+.hero-promo-inline {
+    margin-bottom: 30px; /* Jarak ke tombol */
+    line-height: 0.8;    /* Membuat teks agak rapat ke atas/bawah */
+}
+
+/* Tulisan 25% OFF */
+.promo-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;       /* Ukuran besar tapi proporsional dengan judul */
+    font-weight: 700;
+    color: #4A4A4A;        /* Warna gelap elegan */
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+/* Tulisan everything (Putih/Cursive) */
+.promo-subtitle-white {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: #e71797;        /* Warna putih agar kontras */
+    margin-top: -10px;     /* Menarik ke atas agar sedikit menempel dengan angka */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.1); /* Tipis saja agar elegan */
+    display: block;
+}
+
+/* Responsive: Kecilkan di layar HP */
+@media (max-width: 768px) {
+    .promo-title-main { font-size: 48px; }
+    .promo-subtitle-white { font-size: 32px; }
+}
+
+/* Footer */
+footer {
+    background: #fbc1d7;
+    padding: 50px 8% 20px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.socials a {
+    font-size: 24px;
+    margin: 0 10px;
+    color: #206233;
+}
